@@ -79,7 +79,6 @@ elseif(APPLE)
   target_sources(clip PRIVATE clip_osx.mm)
   target_link_libraries(clip ${COCOA_LIBRARY})
 elseif(UNIX AND NOT EMSCRIPTEN)
-  target_compile_definitions(clip PRIVATE -DHAVE_XCB_XLIB_H)
   target_link_libraries(clip pthread)
 
   if(CLIP_ENABLE_IMAGE AND CLIP_X11_WITH_PNG)
